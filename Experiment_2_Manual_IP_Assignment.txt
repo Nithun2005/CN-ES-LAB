@@ -1,0 +1,106 @@
+Experiment No: 2
+Title: Learning and Assignment of IP Address Manually to Computers
+
+AIM:
+To learn how to manually assign an IPv4 address, subnet mask, default gateway, and DNS server to a computer in both Linux and Windows operating systems and verify network connectivity.
+
+PROCEDURE:
+1. Choose addressing scheme:
+   - Example: Host IP = 192.168.20.10, Subnet Mask = 255.255.255.0, Gateway = 192.168.20.1, DNS = 8.8.8.8
+2. On Linux (temporary method for testing):
+   a) Open terminal.
+   b) Bring up the interface (if down): sudo ip link set dev eth0 up
+   c) Assign IP address:
+      sudo ip addr add 192.168.20.10/24 dev eth0
+   d) Set default gateway:
+      sudo ip route add default via 192.168.20.1
+   e) Set DNS temporarily:
+      echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
+3. On Linux (NetworkManager persistent method):
+   a) Using nmcli:
+      sudo nmcli con modify "Wired connection 1" ipv4.addresses 192.168.20.10/24 ipv4.gateway 192.168.20.1 ipv4.dns "8.8.8.8" ipv4.method manual
+      sudo nmcli con up "Wired connection 1"
+4. On Windows (GUI method):
+   a) Control Panel → Network and Sharing Center → Change adapter settings
+   b) Right-click Ethernet → Properties → Internet Protocol Version 4 (TCP/IPv4) → Properties
+   c) Select "Use the following IP address" and fill in IP, Subnet mask, Default gateway and DNS.
+5. On Windows (Command Line method - netsh):
+   a) Open Command Prompt as Administrator.
+   b) Assign static IP:
+      netsh interface ip set address name="Ethernet" static 192.168.20.10 255.255.255.0 192.168.20.1
+   c) Set DNS server:
+      netsh interface ip set dns name="Ethernet" static 8.8.8.8
+6. Verify configuration:
+   - Linux: ip a, ip route, cat /etc/resolv.conf, ping gateway, ping other host
+   - Windows: ipconfig /all, route print, nslookup google.com, ping gateway
+7. To revert/remove temporary Linux IP:
+   sudo ip addr del 192.168.20.10/24 dev eth0
+   sudo ip route del default via 192.168.20.1
+
+PROGRAM / COMMANDS:
+
+Linux (temporary):
+1. sudo ip link set dev eth0 up
+2. sudo ip addr add 192.168.20.10/24 dev eth0
+3. sudo ip route add default via 192.168.20.1
+4. echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
+5. ip a
+6. ip route
+7. ping -c 4 192.168.20.1
+8. nslookup www.google.com
+
+Linux (NetworkManager persistent):
+1. sudo nmcli con modify "Wired connection 1" ipv4.addresses 192.168.20.10/24 ipv4.gateway 192.168.20.1 ipv4.dns "8.8.8.8" ipv4.method manual
+2. sudo nmcli con up "Wired connection 1"
+
+Windows (GUI):
+- Use Network Adapter → IPv4 Properties → Fill values
+
+Windows (netsh):
+1. netsh interface ip set address name="Ethernet" static 192.168.20.10 255.255.255.0 192.168.20.1
+2. netsh interface ip set dns name="Ethernet" static 8.8.8.8
+3. ipconfig /all
+4. ping 192.168.20.1
+5. nslookup www.google.com
+
+SAMPLE OUTPUT:
+
+Linux:
+$ sudo ip addr add 192.168.20.10/24 dev eth0
+$ ip a
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500
+    inet 192.168.20.10/24 brd 192.168.20.255 scope global eth0
+
+$ ip route
+default via 192.168.20.1 dev eth0 proto static metric 100
+
+$ ping -c 4 192.168.20.1
+64 bytes from 192.168.20.1: icmp_seq=1 ttl=64 time=1.23 ms
+64 bytes from 192.168.20.1: icmp_seq=2 ttl=64 time=1.10 ms
+
+Windows (netsh):
+C:\> netsh interface ip set address name="Ethernet" static 192.168.20.10 255.255.255.0 192.168.20.1
+Ok.
+
+C:\> netsh interface ip set dns name="Ethernet" static 8.8.8.8
+Ok.
+
+C:\> ipconfig /all
+Ethernet adapter Ethernet:
+   IPv4 Address. . . . . . . . . . . : 192.168.20.10
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.20.1
+   DNS Servers . . . . . . . . . . . : 8.8.8.8
+
+C:\> ping 192.168.20.1
+Reply from 192.168.20.1: bytes=32 time=2ms TTL=64
+
+RESULT:
+The static IP address, subnet mask, default gateway, and DNS were successfully assigned on both Linux and Windows systems. Connectivity to the gateway and DNS resolution were verified using ping and nslookup. The configuration was applied temporarily on Linux and persisted via NetworkManager when using nmcli. On Windows, the configuration was set using netsh and verified with ipconfig.
+
+PRECAUTIONS:
+- Ensure you use addresses from the correct subnet and avoid IP conflicts.
+- Run commands with administrative privileges.
+- To make permanent changes on Linux that persist after reboot, use network configuration files or NetworkManager.
+- Revert temporary addresses if not needed.
+

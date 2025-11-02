@@ -1,0 +1,48 @@
+Experiment No: 14
+Title: Capture, Save, and Analyze Network Traffic (TCP/UDP/IP/HTTP/ARP/DHCP/ICMP/DNS) using Wireshark Tool
+
+AIM:
+To capture, save, and analyze network traffic for multiple protocols (TCP, UDP, IP, HTTP, ARP, DHCP, ICMP, DNS) using Wireshark and interpret protocol-specific behaviors.
+
+PROCEDURE / ALGORITHM:
+1. Launch Wireshark and select the appropriate network interface for capture.
+2. (Optional) Set capture filters to limit data (e.g., host 192.168.1.5 or port 80).
+3. Start capturing traffic.
+4. Generate traffic:
+   - Ping a host (ICMP)
+   - Browse a website (HTTP/HTTPS)
+   - Renew DHCP lease (dhclient / ipconfig /renew)
+   - Perform DNS lookup (nslookup)
+5. Stop the capture after sufficient traffic is collected and save the capture as capture.pcap.
+6. Use display filters to analyze specific protocols:
+   - icmp, arp, dhcp, dns, http, tcp, udp
+7. Use 'Follow TCP Stream' to view full HTTP sessions and reconstruct payloads.
+8. Use 'Statistics' -> 'Protocol Hierarchy' and 'Conversations' to view summary metrics.
+9. Export objects (HTTP) via File -> Export Objects -> HTTP to recover transferred files.
+10. Document observed packets, sequence numbers, retransmissions, ARP requests/replies, DHCP discover/offer/request/ack, and DNS queries/responses.
+
+COMMANDS / TOOLS:
+# Wireshark GUI operations - no CLI required, but common tools:
+- tcpdump for quick CLI capture:
+  sudo tcpdump -i eth0 -w capture.pcap -c 500
+- Wireshark display filters:
+  icmp
+  arp
+  dhcp
+  dns
+  http
+  tcp.analysis.retransmission
+
+SAMPLE OUTPUT:
+- ICMP: Echo request and reply packets with RTT values.
+- DHCP: DHCP Discover -> Offer -> Request -> ACK showing assigned IP.
+- DNS: Query for www.example.com and reply with A record 93.184.216.34.
+- HTTP: GET /index.html and 200 OK with Content-Length header.
+- Statistics -> Protocol Hierarchy: TCP 60%, HTTP 30%, DNS 5%, ARP 5%.
+
+RESULT:
+Network traffic was successfully captured and analyzed. Key protocol interactions (DHCP handshake, DNS resolution, HTTP transfers, ICMP echo) were identified and reconstructed. Files transferred over HTTP were exported for verification.
+
+PRECAUTIONS:
+- Capturing traffic may reveal sensitive data; only capture on authorized networks.
+- Use filters to minimize captured sensitive information where possible.

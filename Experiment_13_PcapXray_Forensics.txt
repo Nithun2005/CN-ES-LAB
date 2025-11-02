@@ -1,0 +1,46 @@
+Experiment No: 13
+Title: Demonstrate Network Forensics using PcapXray Tool
+
+AIM:
+To perform basic network forensics by analyzing packet capture (PCAP) files using PcapXray (and Wireshark) to visualize flows, extract files, and identify suspicious activity.
+
+PROCEDURE / ALGORITHM:
+1. Capture network traffic in a controlled environment using Wireshark or use a provided PCAP sample.
+   - In Wireshark: Start capture on the appropriate interface and save as capture.pcap
+2. Open the PCAP file in PcapXray:
+   - Visit https://www.pcapxray.com/ or run local PcapXray and upload capture.pcap
+3. Review the PcapXray flow graph, timeline, and file extraction panels.
+4. Identify suspicious flows (e.g., long-lived connections, connections to unusual IPs, large file transfers).
+5. Use Wireshark to inspect packets for timestamps, protocols, and payloads:
+   - Apply display filters: ip.addr==x.x.x.x, http, dns, tcp.analysis.retransmission
+6. Extract files (HTTP, SMB, SMTP objects) using Wireshark or PcapXray export features.
+7. Document findings: Source/destination IPs, timestamps, protocols, files recovered, and suspicion level.
+8. (Optional) Calculate MD5/SHA256 hashes of extracted files for evidence.
+
+COMMANDS / TOOLS:
+# Wireshark capture basics (GUI operations)
+- Capture -> select interface -> Start
+- File -> Save As -> capture.pcap
+
+# PcapXray usage
+- Open PcapXray web interface -> Upload capture.pcap -> Analyze flows
+
+# Wireshark useful display filters
+- http
+- dns
+- ip.addr==192.168.1.5
+- tcp.port==80
+- tcp.analysis.retransmission
+
+SAMPLE OUTPUT:
+- PcapXray shows a flow graph with nodes:
+  192.168.1.5 --> 93.184.216.34 (HTTP GET/download) at 2025-10-28 10:12:03
+- Extracted files: report.pdf (from HTTP) and image.jpg
+- Wireshark TCP stream shows HTTP GET /report.pdf and response with Content-Length: 145678
+
+RESULT:
+PcapXray and Wireshark were used to visualize network flows, identify suspicious communications, and extract files from network captures. Findings were documented with timestamps, IP addresses, and extracted artifacts for forensic analysis.
+
+PRECAUTIONS / ETHICS:
+- Only analyze PCAPs from environments where you have permission.
+- Handle extracted files securely; they may contain malware—analyze in isolated sandbox.

@@ -1,0 +1,35 @@
+Title: Customize Switch with Network Modules using Cisco Packet Tracer
+
+Aim:
+To customize a Cisco switch by adding or removing network modules in Cisco Packet Tracer and verify the additional connectivity.
+
+Algorithm / Procedure:
+1. Open Cisco Packet Tracer software.
+2. Drag and drop a Cisco 2960 or 3560 switch into the workspace.
+3. Click on the switch and open the 'Physical' tab.
+4. Turn off the switch using the power button.
+5. Remove the blank cover from the module slot.
+6. From the module list, drag a network module (example: NM-1FE-TX or NM-1GE-SX) into the slot.
+7. Turn on the power of the switch.
+8. Verify that the module ports are added to the switch.
+9. Connect PCs using copper straight-through cables to the new ports.
+10. Assign IP addresses to PCs and use the ping command to test connectivity.
+
+Program / Configuration Steps:
+1. Select the switch -> CLI Tab -> Enter configuration commands (if needed)
+   Example:
+   Switch> enable
+   Switch# configure terminal
+   Switch(config)# interface fastEthernet 0/1
+   Switch(config-if)# description Connected_to_PC1
+   Switch(config-if)# no shutdown
+   Switch(config-if)# exit
+   Switch(config)# end
+
+Output:
+- The switch accepts and activates the new network module.
+- Additional ports are visible and usable for device connections.
+- PCs connected through the new ports successfully communicate via ping test.
+
+Result:
+Successfully customized the switch with an additional network module and verified connectivity using Cisco Packet Tracer.

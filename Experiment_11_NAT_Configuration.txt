@@ -1,0 +1,50 @@
+Title: Examine Network Address Translation (NAT) using Cisco Packet Tracer
+
+Aim:
+To configure and examine Network Address Translation (NAT) in a simple network topology using Cisco Packet Tracer.
+
+Algorithm / Procedure:
+1. Open Cisco Packet Tracer.
+2. Create a simple topology with the following devices:
+   - One router
+   - One switch
+   - Two PCs (inside network)
+   - One server (outside network)
+3. Connect all devices using copper straight-through cables.
+4. Assign IP addresses:
+   - PCs: Private IP addresses (e.g., 192.168.1.2, 192.168.1.3)
+   - Router Inside Interface: 192.168.1.1/24
+   - Router Outside Interface: 200.0.0.1/30
+   - Server: 200.0.0.2/30
+5. Configure NAT on the router using CLI commands.
+6. Test the connectivity using ping and verify translation with 'show ip nat translations'.
+
+Program / Configuration Steps:
+Router> enable
+Router# configure terminal
+Router(config)# interface fastEthernet 0/0
+Router(config-if)# ip address 192.168.1.1 255.255.255.0
+Router(config-if)# ip nat inside
+Router(config-if)# no shutdown
+Router(config-if)# exit
+
+Router(config)# interface fastEthernet 0/1
+Router(config-if)# ip address 200.0.0.1 255.255.255.252
+Router(config-if)# ip nat outside
+Router(config-if)# no shutdown
+Router(config-if)# exit
+
+Router(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+Router(config)# ip nat inside source list 1 interface fastEthernet 0/1 overload
+Router(config)# end
+
+Router# show ip nat translations
+Router# show running-config
+
+Output:
+- PCs can access the server using the NAT-configured router.
+- The router shows translated addresses when using ‘show ip nat translations’.
+- NAT converts private IP addresses to a single public IP for external communication.
+
+Result:
+Successfully configured and examined Network Address Translation (NAT) using Cisco Packet Tracer.

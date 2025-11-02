@@ -1,0 +1,47 @@
+Experiment No: 15
+Title: Analyze Different Types of Servers using Webalyzer/Wappalyzer Tool
+
+AIM:
+To identify and analyze server types, web technologies, and frameworks used by web servers using tools like Wappalyzer, Webalyzer, curl, and browser developer tools.
+
+PROCEDURE / ALGORITHM:
+1. Choose authorized target websites (your lab server or sites you are permitted to analyze).
+2. Use curl to fetch HTTP headers:
+   - curl -I https://example.com
+3. Observe headers such as Server, X-Powered-By, Set-Cookie, and others.
+4. Use Wappalyzer browser extension or online Webalyzer to detect server technologies (Web server, CMS, JavaScript frameworks, analytics).
+5. Use whatweb or builtwith as alternative fingerprinting tools:
+   - whatweb https://example.com
+6. Document server type (e.g., Apache, Nginx, IIS), backend language (PHP, Node.js), CMS (WordPress, Drupal), and detected libraries.
+7. Suggest hardening measures (remove server version in headers, use security headers like Content-Security-Policy, X-Frame-Options).
+
+COMMANDS / TOOLS:
+# Get headers with curl
+curl -I https://example.com
+
+# WhatWeb (if installed)
+whatweb https://example.com
+
+# Wappalyzer - browser extension or online tool
+# Webalyzer - online fingerprinting service
+
+SAMPLE OUTPUT:
+curl -I https://example.com
+HTTP/1.1 200 OK
+Date: Mon, 27 Oct 2025 10:00:00 GMT
+Server: nginx/1.18.0
+Content-Type: text/html; charset=UTF-8
+X-Powered-By: PHP/7.4.3
+
+Wappalyzer output (example):
+- nginx
+- PHP
+- WordPress
+- Google Analytics
+
+RESULT:
+Using curl and Wappalyzer/Webalyzer, the server type and underlying technologies were identified. Recommendations for hardening (removing version headers, enabling security headers) were provided.
+
+PRECAUTIONS / ETHICS:
+- Only analyze servers you are authorized to fingerprint.
+- Do not perform intrusive testing (vulnerability scanning) without permission.

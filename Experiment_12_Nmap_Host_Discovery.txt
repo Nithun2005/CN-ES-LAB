@@ -1,0 +1,66 @@
+Experiment No: 12
+Title: Nmap to Discover Live Hosts using ARP scan, ICMP scan, and TCP/UDP ping scan in TryHackMe Platform
+
+AIM:
+To discover live hosts and open services on a network using different Nmap host discovery techniques (ARP, ICMP) and TCP/UDP scans within an authorized lab environment (TryHackMe).
+
+PROCEDURE / ALGORITHM:
+1. Use an authorized lab environment (e.g., TryHackMe) or your own network for scanning.
+2. Prepare target subnet (example: 10.10.0.0/24).
+3. Perform ARP discovery (works on local Ethernet):
+   - nmap -sn -PR 10.10.0.0/24
+4. Perform ICMP echo discovery:
+   - nmap -sn -PE 10.10.0.0/24
+5. Perform TCP SYN ping (fast host discovery via TCP):
+   - nmap -sn -PS22,80,443 10.10.0.0/24
+6. Perform UDP ping (slower, may require root):
+   - sudo nmap -sn -PU53,161 10.10.0.0/24
+7. Perform port/service scans on discovered hosts:
+   - nmap -sS -p 1-1000 -T4 10.10.0.20
+   - nmap -sU -p 53,123 10.10.0.20
+8. Save results to files:
+   - nmap -oA myscan 10.10.0.0/24
+9. Analyze output files (myscan.nmap, myscan.gnmap, myscan.xml) and document live hosts and open ports.
+
+COMMANDS / PROGRAM:
+# ARP scan (local network)
+nmap -sn -PR 10.10.0.0/24
+
+# ICMP echo discovery
+nmap -sn -PE 10.10.0.0/24
+
+# TCP SYN ping discovery for ports 22,80,443
+nmap -sn -PS22,80,443 10.10.0.0/24
+
+# UDP ping discovery for ports 53,161 (may require sudo)
+sudo nmap -sn -PU53,161 10.10.0.0/24
+
+# TCP SYN port scan
+nmap -sS -p 1-1000 -T4 10.10.0.20
+
+# UDP port scan
+sudo nmap -sU -p 53,67,123 10.10.0.20
+
+# Save output
+nmap -oA tryhackme_scan 10.10.0.0/24
+
+SAMPLE OUTPUT:
+# Example ARP/ICMP discovery output snippet
+Nmap scan report for 10.10.0.20
+Host is up (0.00031s latency).
+MAC Address: 02:42:ac:11:00:14 (Unknown)
+Nmap scan report for 10.10.0.5
+Host is up (0.00021s latency).
+
+# Example port scan output snippet
+PORT     STATE SERVICE
+22/tcp   open  ssh
+80/tcp   open  http
+443/tcp  open  https
+
+RESULT:
+Using Nmap ARP, ICMP, TCP and UDP discovery techniques, live hosts and open services on the target subnet were identified. Results were saved using -oA for documentation. All scans were executed within the authorized TryHackMe lab environment.
+
+PRECAUTIONS / ETHICS:
+- Only scan networks you own or have explicit permission to test (TryHackMe or CTF labs).
+- Some scans may be intrusive; avoid scanning production systems without authorization.

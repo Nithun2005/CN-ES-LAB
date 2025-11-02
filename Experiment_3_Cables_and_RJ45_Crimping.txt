@@ -1,0 +1,96 @@
+Experiment No: 3
+Title: Study of Different Types of Network Cables and Crimping of Cable with RJ45 Connector
+
+AIM:
+To study and identify different types of network cables (UTP, STP, FTP, coaxial, fiber optic), understand their characteristics and uses, and to practice crimping an RJ45 connector onto a UTP cable following T568B (and T568A) wiring standards.
+
+APPARATUS / MATERIALS REQUIRED:
+- UTP cables (Cat5e, Cat6) and examples of STP/FTP/coaxial/fiber (if available)
+- RJ45 plugs (8P8C)
+- Cable crimping tool
+- Cable stripper / wire cutter
+- Cable tester / LAN tester
+- Punch-down tool (optional)
+- Crimping jig (optional)
+- Multimeter (optional)
+
+THEORY:
+- UTP (Unshielded Twisted Pair): Common for Ethernet (Cat5e, Cat6). Twisted pairs reduce EMI.
+- STP (Shielded Twisted Pair): Provides shielding for noisy environments.
+- FTP (Foiled Twisted Pair): Each pair or overall foil to reduce interference.
+- Coaxial Cable: Used for older Ethernet (10BASE2) and cable TV.
+- Fiber Optic Cable: Uses light for data, supports high bandwidth and long distances; types: single-mode, multi-mode.
+- RJ45 (8P8C) connector is used to terminate twisted-pair Ethernet cables. Two main wiring standards: T568A and T568B (T568B most common in new installations).
+
+PROCEDURE / ALGORITHM (Crimping RJ45 - T568B):
+1. Safety: Wear eye protection if needed. Work on a stable surface.
+2. Prepare cable:
+   a. Cut the cable to desired length using wire cutter.
+   b. Strip approximately 2.5 cm (1 inch) of outer sheath using a cable stripper, exposing 4 twisted pairs.
+3. Untwist pairs and straighten wires:
+   a. Untwist pairs and align the wires flat in order according to T568B:
+      Pin 1: White/Orange
+      Pin 2: Orange
+      Pin 3: White/Green
+      Pin 4: Blue
+      Pin 5: White/Blue
+      Pin 6: Green
+      Pin 7: White/Brown
+      Pin 8: Brown
+   b. (T568A order differs: White/Green, Green, White/Orange, Blue, White/Blue, Orange, White/Brown, Brown)
+4. Trim wires evenly:
+   a. Hold wires firmly and trim to approx 12 mm (0.5 inch) from sheath so ends are even.
+5. Insert wires into RJ45 plug:
+   a. With clip facing down, insert wires fully into the plug so each wire reaches the end and the sheath sits inside the plug's rear for strain relief.
+6. Crimp the connector:
+   a. Place the RJ45 plug into the crimping tool and squeeze firmly until the plug contacts are pressed into the wires and the strain relief latch clamps the sheath.
+7. Test cable:
+   a. Use a cable tester to verify continuity and correct pair mapping.
+   b. For straight-through cable (both ends T568B), tester should show 1→1, 2→2, ..., 8→8.
+   c. For crossover cable (one end T568A, other T568B), mapping will be 1→3, 2→6, 3→1, 6→2, others same.
+8. Troubleshoot common issues:
+   a. If pairs miswired, cut plug off and re-crimp.
+   b. If open circuit on some pins, ensure wires are fully inserted and contacts pierced the conductor.
+   c. If intermittent, check that sheath is clamped under strain relief.
+
+ADDITIONAL LAB EXERCISES:
+- Create a straight-through cable (T568B both ends) and a crossover cable (one end T568A, other T568B).
+- Measure cable length and continuity with cable tester; verify near-end and far-end pair continuity.
+- Inspect twisted pair untwist length—keep twists close to termination (≤13 mm) to maintain performance.
+
+COMMANDS / TOOLS (for testing network after crimping):
+- Use `ethtool` or `ip link` on Linux to see link state after connecting cable.
+  Example:
+    sudo ethtool eth0
+    ip link show eth0
+- On Windows, use `ipconfig /all` and check link status in Network Connections.
+- Use `ping` between two PCs to verify connectivity over the crimped cable (requires proper IP configuration).
+
+SAMPLE OUTPUT / EXPECTED RESULTS:
+- Cable tester: All 8 pins show continuity and correct pairing for straight-through.
+  Example tester display:
+    1↔1 PASS
+    2↔2 PASS
+    3↔3 PASS
+    4↔4 PASS
+    5↔5 PASS
+    6↔6 PASS
+    7↔7 PASS
+    8↔8 PASS
+- `ip link show eth0` (Linux) after connecting cable:
+    2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+        link/ether 00:11:22:33:44:55 brd ff:ff:ff:ff:ff:ff
+- `ping` result between two PCs connected via crimped cable:
+    PING 192.168.30.2 (192.168.30.2) 56(84) bytes of data.
+    64 bytes from 192.168.30.2: icmp_seq=1 ttl=64 time=0.431 ms
+    64 bytes from 192.168.30.2: icmp_seq=2 ttl=64 time=0.307 ms
+
+RESULT:
+Different cable types and their applications were studied. An Ethernet UTP cable (Cat5e/Cat6) was successfully terminated with an RJ45 connector using the T568B wiring standard. The cable tester confirmed correct pin continuity. Network link and successful ping between two hosts validated the crimped cable functionality.
+
+PRECAUTIONS:
+- Ensure correct wire order before crimping.
+- Do not untwist pairs excessively—preserve twist length for performance.
+- Use the correct RJ45 plug type for solid or stranded cable (plugs differ).
+- Dispose of cable scraps safely; keep tools away from children.
+

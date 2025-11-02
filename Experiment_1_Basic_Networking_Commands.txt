@@ -1,0 +1,56 @@
+Experiment No: 1
+Title: Basic Networking Commands in Linux and Windows Operating Systems
+
+AIM:
+To study and execute basic networking commands in both Linux and Windows operating systems to understand system network configuration, connectivity, and troubleshooting.
+
+PROCEDURE:
+1. Open Command Prompt in Windows and Terminal in Linux.
+2. Execute the following commands step by step and observe the results.
+3. Note down the IP configuration, connectivity, ARP table, routing information, and DNS results.
+4. Compare the command outputs between Linux and Windows.
+
+PROGRAM / COMMANDS:
+Linux Commands:
+1. hostname
+2. ip a
+3. ip route
+4. ping -c 4 8.8.8.8
+5. ip neigh
+6. ss -tulwn
+7. nslookup www.google.com
+8. traceroute 8.8.8.8
+
+Windows Commands:
+1. hostname
+2. ipconfig /all
+3. ping 8.8.8.8
+4. arp -a
+5. netstat -an
+6. nslookup www.google.com
+7. tracert 8.8.8.8
+
+SAMPLE OUTPUT:
+Linux:
+$ hostname
+ubuntu-PC
+$ ip a
+2: enp0s3: <UP,BROADCAST,MULTICAST> mtu 1500
+    inet 192.168.1.5/24 brd 192.168.1.255 scope global enp0s3
+$ ping -c 4 8.8.8.8
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=118 time=25.3 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=118 time=24.8 ms
+
+Windows:
+C:\> hostname
+WIN-PC
+C:\> ipconfig /all
+IPv4 Address: 192.168.1.10
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.1.1
+C:\> ping 8.8.8.8
+Reply from 8.8.8.8: bytes=32 time=15ms TTL=118
+
+RESULT:
+Basic networking commands were successfully executed in both Linux and Windows. 
+The commands were used to check network configuration, connectivity, routes, and DNS resolution.

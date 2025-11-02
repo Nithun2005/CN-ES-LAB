@@ -1,0 +1,76 @@
+Experiment No: 9
+Title: Design a simple topology and configure with one router, two switches, and PCs using Cisco Packet Tracer
+
+AIM:
+To design and configure a simple network topology with one router, two switches, and multiple PCs using Cisco Packet Tracer, to demonstrate inter-network communication through IP addressing and routing.
+
+APPARATUS / SOFTWARE REQUIRED:
+- Cisco Packet Tracer Software
+- One Router (e.g., 2811 or 2911)
+- Two Switches (e.g., 2960)
+- Four PCs (PC0, PC1, PC2, PC3)
+- Copper Straight-Through Cables
+
+THEORY:
+Routers and switches are key components in computer networks.
+- Router: Connects multiple networks and directs packets between them.
+- Switch: Connects multiple devices within a local area network (LAN).
+- PCs: Act as end devices for testing connectivity using IP addressing and commands like ping.
+In Cisco Packet Tracer, topology creation helps understand how data travels through layers 2 and 3 of the OSI model.
+
+PROCEDURE / ALGORITHM:
+1. Open Cisco Packet Tracer and create a new workspace.
+2. Drag and drop devices:
+   - 1 Router (e.g., 2811)
+   - 2 Switches (2960)
+   - 4 PCs (PC0, PC1, PC2, PC3)
+3. Connect devices using appropriate cables:
+   - Router → Switch1 (FastEthernet0/0)
+   - Router → Switch2 (FastEthernet0/1)
+   - PC0, PC1 → Switch1
+   - PC2, PC3 → Switch2
+   (Use Copper Straight-Through Cables)
+4. Assign IP addresses to PCs:
+   - PC0 → 192.168.10.2 /24
+   - PC1 → 192.168.10.3 /24
+   - PC2 → 192.168.20.2 /24
+   - PC3 → 192.168.20.3 /24
+   - Default Gateway for PCs connected to Switch1 → 192.168.10.1
+   - Default Gateway for PCs connected to Switch2 → 192.168.20.1
+5. Configure Router Interfaces:
+   Router> enable
+   Router# configure terminal
+   Router(config)# interface fastEthernet 0/0
+   Router(config-if)# ip address 192.168.10.1 255.255.255.0
+   Router(config-if)# no shutdown
+   Router(config-if)# exit
+   Router(config)# interface fastEthernet 0/1
+   Router(config-if)# ip address 192.168.20.1 255.255.255.0
+   Router(config-if)# no shutdown
+   Router(config-if)# exit
+   Router(config)# end
+   Router# write
+6. Verify Connectivity:
+   - On PC0, open Command Prompt and ping PC2 using 'ping 192.168.20.2'.
+   - Successful reply confirms connectivity through the router.
+
+SAMPLE OUTPUT / SCREENSHOT DESCRIPTION:
+Ping Results:
+PC0> ping 192.168.20.2
+Pinging 192.168.20.2 with 32 bytes of data:
+Reply from 192.168.20.2: bytes=32 time<1ms TTL=125
+Reply from 192.168.20.2: bytes=32 time<1ms TTL=125
+
+Router Interface Status:
+Router# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/0        192.168.10.1    YES manual up                    up
+FastEthernet0/1        192.168.20.1    YES manual up                    up
+
+Topology Diagram:
+- Router in center connected to two switches.
+- Switch1 connects PC0 & PC1, Switch2 connects PC2 & PC3.
+
+RESULT:
+A simple network topology with one router, two switches, and four PCs was successfully designed and configured using Cisco Packet Tracer. The PCs in different networks communicated successfully through the router using assigned IP addresses.
+
